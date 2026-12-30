@@ -1,0 +1,5 @@
+{
+  "block": ["acme foods", "\\bjordan example\\b", "@example-corp\\.com"],
+  "control": "Jordan Example (jordan@example-corp.com) sent the Acme Foods invoice",
+  "allow": [{"file": "docs/history.md", "pattern": "acme foods tower"}]
+}
