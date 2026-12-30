@@ -18,7 +18,7 @@ Exit code 0 means clean, 1 means something to fix, 2 means the gate could not do
 
 ## Four choices that matter
 
-1. **It proves it works on every run.** Your rules file holds a control sentence, and every one of your patterns must match it. A pattern with a typo finds nothing, which looks exactly like a clean repo. Here it stops the gate.
+1. **It tests its own patterns on every run.** Your rules file holds a control sentence, and every one of your patterns must match it. A pattern with a typo finds nothing, which looks exactly like a clean repo. Here it stops the gate.
 2. **It never prints what it found.** A finding gives the file, the line and the kind. A report that quotes the private name is one more place the name has leaked to.
 3. **It refuses a rules file that would be published.** That file is a list of every name you want kept private.
 4. **It checks commits, not only files.** A commit carries your email address and a message. Neither shows up when you read the files.
@@ -37,12 +37,12 @@ Patterns are regular expressions and ignore case. `allow` covers one phrase in o
 
 ## What it misses
 
-I wrote this after using a private version on my own repos. That version passed files that a slower read then stopped. So:
+This follows a private version that was used on the author's own repos. That version passed files that a slower read then stopped. So:
 
-- **It finds words you thought of.** It cannot tell that a table of made-up company names still has a real company's numbers in it. A person, or a second model told to look for that, has to read for meaning.
+- **It finds words you thought of.** It cannot judge meaning. Sample data can be private even when no name in it is on your list. A person, or a second model told to look for that, has to read for meaning.
 - **It reads the current files and the commits not yet pushed.** Old history needs its own scan.
 - **It skips pictures and other binary files.** A screenshot can show anything.
-- **It knows four secret formats.** Use a dedicated secret scanner as well.
+- **It knows three secret formats** (private keys, GitHub tokens, AWS keys), plus home-folder paths. Use a dedicated secret scanner as well.
 - **It checks local links only**, and not `#section` anchors.
 
 ## Tests
